@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="AutoSphere Test Suite">
+    <test name="All Tests">
+        <classes>
+            <class name="com.autosphere.tests.LoginTest"/>
+            <class name="com.autosphere.tests.ProductTest"/>
+            <class name="com.autosphere.tests.CartTest"/>
+            <class name="com.autosphere.tests.CheckOutTest"/>
+        </classes>
+    </test>
+</suite>
