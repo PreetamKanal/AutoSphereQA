@@ -11,14 +11,17 @@ This framework automates testing of SauceDemo e-commerce application.
 - WebDriverManager
 
 ## Project Structure
+
 src/main/java
-   com.autosphere.base    → BaseTest
-   com.autosphere.pages   → Page classes (POM)
-   com.autosphere.utils   → ConfigReader
+- com.autosphere.base    → BaseTest
+- com.autosphere.pages   → Page classes
+- com.autosphere.utils   → ConfigReader
+
 src/test/java
-   com.autosphere.tests   → Test classes
+- com.autosphere.tests   → Test classes
+
 src/main/resources
-   config.properties      → Configuration
+- config.properties      → Configuration
 
 ## Prerequisites
 - Java JDK 17+
@@ -26,6 +29,7 @@ src/main/resources
 - Chrome Browser
 
 ## How to Run
+
 mvn clean test
 
 ## Test Cases
