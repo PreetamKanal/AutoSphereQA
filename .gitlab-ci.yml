@@ -1,0 +1,65 @@
+# Pipeline: build -> test -> security.
+# SAST and Secret Detection come from GitLab's built-in templates; SAST may
+# require a paid tier on private projects, Secret Detection works everywhere.
+
+stages:
+  - build
+  - test
+  - security
+
+include:
+  - template: Security/SAST.gitlab-ci.yml
+  - template: Security/Secret-Detection.gitlab-ci.yml
+
+default:
+  image: maven:3.9-eclipse-temurin-17
+
+variables:
+  MAVEN_OPTS: "-Dmaven.repo.local=$CI_PROJECT_DIR/.m2/repository"
+
+cache:
+  key: maven-$CI_PROJECT_ID
+  paths:
+    - .m2/repository
+
+build:
+  stage: build
+  script:
+    - mvn -B compile
+
+ui-tests:
+  stage: test
+  before_script:
+    # Install Google Chrome (WDM/Selenium Manager detect it reliably).
+    - apt-get update -qq && apt-get install -y -qq wget gnupg
+    - wget -q -O- https://dl.google.com/linux/linux_signing_key.pub | gpg --dearmor -o /usr/share/keyrings/google-chrome.gpg
+    - echo "deb [signed-by=/usr/share/keyrings/google-chrome.gpg] https://dl.google.com/linux/chrome/deb stable main" > /etc/apt/sources.list.d/google-chrome.list
+    - apt-get update -qq && apt-get install -y -qq google-chrome-stable
+    - google-chrome --version
+  script:
+    - mvn -B verify -Dheadless=true
+  artifacts:
+    when: always
+    paths:
+      - target/surefire-reports/
+      - target/screenshots/
+      - target/site/jacoco/
+    reports:
+      junit: target/surefire-reports/TEST-*.xml
+    expire_in: 1 week
+
+dependency-check:
+  stage: security
+  allow_failure: true
+  script:
+    - |
+      if [ -n "$NVD_API_KEY" ]; then
+        mvn -B org.owasp:dependency-check-maven:11.1.1:check -DnvdApiKey="$NVD_API_KEY"
+      else
+        mvn -B org.owasp:dependency-check-maven:11.1.1:check
+      fi
+  artifacts:
+    when: always
+    paths:
+      - target/dependency-check-report.html
+    expire_in: 1 week
