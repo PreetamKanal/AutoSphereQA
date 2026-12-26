@@ -1,12 +1,11 @@
 package com.autosphere.tests;
 
 import org.testng.Assert;
-import org.testng.annotations.BeforeMethod;
 import org.testng.annotations.Test;
 
 import com.autosphere.base.BaseTest;
-import com.autosphere.pages.CartPage;
 import com.autosphere.pages.CheckOutPage;
+import com.autosphere.pages.CartPage;
 import com.autosphere.pages.ProductPage;
 
 public class CheckOutTest extends BaseTest {
@@ -28,7 +27,7 @@ public class CheckOutTest extends BaseTest {
 		checkoutpage.enterLastname("K");
 		checkoutpage.enterPostalcode("1233");
 		checkoutpage.clickContinue();
-		checkoutpage.clickfinish(); // finish button is on the checkout overview
+		checkoutpage.clickFinish(); // finish button is on the checkout overview
 
 		Assert.assertEquals(checkoutpage.getCompleteHeaderText(), "Thank you for your order!",
 				"Order confirmation header must be shown after finishing checkout");
