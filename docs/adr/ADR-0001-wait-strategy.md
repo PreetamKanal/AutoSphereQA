@@ -27,3 +27,22 @@ through every page object.
   specific condition and keep the implicit floor.
 - Anti-pattern avoided: `Thread.sleep` hard-codes a guess; it is both slow
   when the app is fast and flaky when the guess is wrong.
+
+## Update (2026-12-26): real-world flake - the lost login click
+
+The first run on a developer machine surfaced an intermittent failure: the
+browser stayed on the login page after `login()`, with no error banner. The
+failure screenshot showed a pristine login form; the diagnosis was a click
+dispatched in the milliseconds after page load, before the app's JavaScript
+had attached its event handlers - DOM present, click a no-op. An implicit
+wait cannot fix this: it gates element *presence*, not handler readiness,
+and a lost click never self-heals by waiting.
+
+Escalation applied, exactly as this ADR predicted:
+- `LoginPage` waits for *visibility* before typing (clearing fields first)
+  and *clickability* before clicking (explicit waits).
+- `BaseTest.login()` explicitly waits for the URL to become the inventory
+  page; if it does not, it re-types the credentials and retries once, then
+  fails with a clear message naming the current URL.
+- The 5-second implicit floor remains the baseline; explicit waits handle
+  the specific state conditions the floor cannot express.

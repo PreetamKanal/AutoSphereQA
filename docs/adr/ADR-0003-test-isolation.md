@@ -32,3 +32,10 @@ failure.
 - Alternative considered: browser-per-method gives maximal isolation but
   multiplies startup cost; revisit if a shared Selenium Grid makes startup
   cheap.
+
+## Update (2026-12-26): reset also clears cookies
+
+Navigating to the start URL resets the *page*, not necessarily the *session*:
+a still-valid session cookie can bounce the browser straight to the products
+page. `resetToStartUrl()` now calls `deleteAllCookies()` before navigating,
+so every test starts logged out regardless of method order.
