@@ -6,29 +6,22 @@ import org.testng.annotations.Test;
 
 import com.autosphere.base.BaseTest;
 import com.autosphere.pages.CartPage;
-import com.autosphere.pages.LoginPage;
 import com.autosphere.pages.ProductPage;
 
-public class CartTest extends BaseTest{
-	
-	@BeforeMethod
-	public void LoginAndCart() {
-		LoginPage loginpage = new LoginPage(driver);
+public class CartTest extends BaseTest {
 
-		loginpage.enterUserName("standard_user");
-		loginpage.enterPassword("secret_sauce");
-		loginpage.clickLoginButton();
-		
+	@BeforeMethod
+	public void addItemToCart() {
+		login();
 		ProductPage productpage = new ProductPage(driver);
 		productpage.clickbackPackAddCart();
-		
 	}
-	
+
 	@Test
-	public void verifyName() {
+	public void verifyCartShowsAddedItem() {
 		CartPage cartpage = new CartPage(driver);
-	String actual=cartpage.getCartItemName();
-	Assert.assertEquals(actual, "Sauce Labs Backpack");
+		cartpage.clickCartIcon(); // navigate to the cart before reading its contents
+		Assert.assertEquals(cartpage.getCartItemName(), "Sauce Labs Backpack");
 	}
 
 }
