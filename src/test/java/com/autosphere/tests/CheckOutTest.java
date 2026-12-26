@@ -1,6 +1,7 @@
 package com.autosphere.tests;
 
 import org.testng.Assert;
+import org.testng.annotations.BeforeMethod;
 import org.testng.annotations.Test;
 
 import com.autosphere.base.BaseTest;
