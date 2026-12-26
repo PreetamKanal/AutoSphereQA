@@ -18,6 +18,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   OWASP Dependency-Check.
 - `Makefile` with common commands, `.env.example`, ADRs under `docs/adr/`,
   `SECURITY.md`, `CONTRIBUTING.md`, MR/issue templates, MIT license.
+- GitHub Actions CI workflow (build, headless tests, report artifacts).
 
 ### Fixed
 - Tests that could never fail now assert real outcomes: valid login lands on
@@ -34,9 +35,16 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - Misleading identifiers renamed (`clickfinish` -> `clickFinish`,
   `getBackpackDiscription` -> `getBackpackDescription`, dead locators and
   commented-out code removed).
+- Login form interactions now wait for visibility/clickability, and a lost
+  login click (browser never leaves the login page) is retried once before
+  failing with a clear error.
+- Per-test reset clears cookies, so a leftover session cannot skip the
+  login page.
 
 ### Changed
 - All tests use the single `BaseTest.login()` idiom backed by configuration;
   hardcoded credentials were removed from test classes.
 - `testng.xml` is now wired into Surefire and is the single source of what
   the suite runs; the smoke test asserts the login page is actually shown.
+- Selenium WebDriver bumped 4.43.0 -> 4.55.0 to match current Chrome
+  DevTools implementations (removes CDP version warnings).
