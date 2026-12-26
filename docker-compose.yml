@@ -1,0 +1,11 @@
+services:
+  ui-tests:
+    build: .
+    environment:
+      # Overrides the defaults in config.properties (12-factor precedence).
+      - AUT_URL=${AUT_URL:-https://www.saucedemo.com}
+      - AUT_USERNAME=${AUT_USERNAME:-standard_user}
+      - AUT_PASSWORD=${AUT_PASSWORD:-secret_sauce}
+    volumes:
+      # Failure screenshots survive the container: look in ./target/screenshots
+      - ./target/screenshots:/workspace/target/screenshots
