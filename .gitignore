@@ -3,4 +3,17 @@ test-output/
 .classpath
 .project
 .settings/
-*.class 
+*.class
+
+# IDEs
+.idea/
+*.iml
+.vscode/
+
+# Local environment and logs
+.env
+logs/
+*.log
+
+# Failure artifacts and reports
+screenshots/
