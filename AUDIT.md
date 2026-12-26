@@ -1,7 +1,7 @@
 # AutoSphereQA — Production-Readiness Audit
 
 > **Phase 1 deliverable.** No code was changed in this phase.
-> Audited on 2026-12-26 · Branch `arena/eef88647-autosphereqa` (forked from `master` @ `e817f357`)
+> Audited on 2026-12-26 · Feature branch forked from `master` @ `e817f357` (to be pushed as `feature/production-readiness`)
 > Scope: all 16 tracked files (5 test classes, 4 page classes, base class, config reader, POM, TestNG XML, README, .gitignore, config.properties).
 
 **How to read this document:** each finding has a severity, the exact location (`file:line`), why it matters in plain language, and a concrete fix. Severities: **Critical** = blocks or corrupts the purpose of the project; **High** = the suite can lie to you (false green) or randomly fail; **Medium** = hurts maintainability, robustness, or credibility; **Low** = polish.
@@ -280,7 +280,7 @@ What exists: `BaseTest` (driver + login flow mixed together), page classes, `Con
 
 ## 9. Decisions needed before Phase 2
 
-1. **Branch naming:** Arena pins this session to branch `arena/eef88647-autosphereqa` — I cannot create `feature/production-readiness`. This branch *is* the feature branch (forked from `master`'s tip; `master` is untouched). All work and the eventual MR/PR will run through it. *(Fixed constraint — explained, not asked.)*
-2. **Hosting reality:** `origin` is GitHub, and this sandbox cannot reach gitlab.com. I can (a) push this branch and open a **GitHub PR** as the review vehicle, with the full MR description exported so you can paste it into GitLab after importing, or (b) keep everything local for you to push to GitLab yourself. *Ask:* which?
+1. **Branch naming:** all work happens on the current feature branch (forked from `master`'s tip; `master` is untouched). When pushing to GitLab, rename it in your local clone first: `git branch -m feature/production-readiness` — commits carry over unchanged. If the MR is squash-merged, the branch name does not appear in `master` history at all.
+2. **Hosting reality:** the repo's `origin` is GitHub while the target platform is GitLab. Simplest path: keep the work local and push it to GitLab yourself (as `feature/production-readiness`), then open the MR there with the provided description. A GitHub-side PR is possible but unnecessary.
 3. **Behavior changes to approve** (Rule 2 disclosure): tests that are currently green will become *meaningful* — after fixes they should genuinely pass, but if SauceDemo contradicts an expectation the new assertions will fail and I'll adapt the test. `Smoke_Test` will change or be removed. Wiring `testng.xml` changes execution order/what runs. Nothing else changes behavior.
 4. **License:** none exists. Propose MIT for a portfolio repo — confirm or pick another.
