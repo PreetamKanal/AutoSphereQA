@@ -13,6 +13,7 @@ public class CheckOutPage {
 	By continueButton = By.id("continue");
 	By cancel = By.id("cancel");
 	By finsih = By.id("finish");
+	By completeHeader = By.cssSelector("[data-test='complete-header']");
 	
 	public CheckOutPage(WebDriver driver) {
 		this.driver= driver;
@@ -40,6 +41,10 @@ public class CheckOutPage {
 	
 	public void clickfinish() {
 		driver.findElement(finsih).click();
+	}
+
+	public String getCompleteHeaderText() {
+		return driver.findElement(completeHeader).getText();
 	}
 
 }

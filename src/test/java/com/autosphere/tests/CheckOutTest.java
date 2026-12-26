@@ -1,5 +1,6 @@
 package com.autosphere.tests;
 
+import org.testng.Assert;
 import org.testng.annotations.BeforeMethod;
 import org.testng.annotations.Test;
 
@@ -12,21 +13,27 @@ public class CheckOutTest extends BaseTest {
 
 	@BeforeMethod
 	public void loginAndGoToCheckout() {
-	    login();
-	    ProductPage productPage = new ProductPage(driver);
-	    productPage.clickbackPackAddCart();
-	    CartPage cartPage = new CartPage(driver);
-	    cartPage.clickCartIcon();  
-	    cartPage.clickCheckout();
+		login();
+		ProductPage productPage = new ProductPage(driver);
+		productPage.clickbackPackAddCart();
+		CartPage cartPage = new CartPage(driver);
+		cartPage.clickCartIcon();
+		cartPage.clickCheckout();
 	}
-	
+
 	@Test
-	public void verifyCheckOutPage() {
+	public void verifyOrderConfirmation() {
 		CheckOutPage checkoutpage = new CheckOutPage(driver);
 		checkoutpage.enterFirstname("Preetam");
 		checkoutpage.enterLastname("K");
 		checkoutpage.enterPostalcode("1233");
 		checkoutpage.clickContinue();
-		checkoutpage.clickfinish(); //finish in the checkout-overview 
+		checkoutpage.clickfinish(); // finish button is on the checkout overview
+
+		Assert.assertEquals(checkoutpage.getCompleteHeaderText(), "Thank you for your order!",
+				"Order confirmation header must be shown after finishing checkout");
+		Assert.assertTrue(driver.getCurrentUrl().contains("checkout-complete.html"),
+				"Expected the checkout-complete page, but was: " + driver.getCurrentUrl());
 	}
+
 }
