@@ -63,15 +63,39 @@ public class BaseTest {
      */
     @BeforeMethod
     public void resetToStartUrl() {
+        // A navigation alone does not log out: a still-valid session cookie
+        // can bounce the browser straight to the products page. Clear cookies
+        // so every test starts logged out regardless of method order.
+        driver.manage().deleteAllCookies();
         driver.navigate().to(ConfigReader.getUrl());
     }
 
     /** Single login idiom for all tests; credentials come from configuration. */
     public void login() {
         LoginPage loginPage = new LoginPage(driver);
-        loginPage.enterUserName(ConfigReader.getUsername());
-        loginPage.enterPassword(ConfigReader.getPassword());
-        loginPage.clickLoginButton();
+        for (int attempt = 1; attempt <= MAX_LOGIN_ATTEMPTS; attempt++) {
+            loginPage.enterUserName(ConfigReader.getUsername());
+            loginPage.enterPassword(ConfigReader.getPassword());
+            loginPage.clickLoginButton();
+            if (isOnInventoryPage()) {
+                return;
+            }
+            // A click dispatched before the app attached its handlers is a
+            // no-op and never self-heals by waiting - re-interact once.
+            log.warn("Login click did not navigate to the inventory page (attempt {}/{}), retrying",
+                    attempt, MAX_LOGIN_ATTEMPTS);
+        }
+        throw new IllegalStateException(
+                "Login did not land on the inventory page; current URL: " + driver.getCurrentUrl());
+    }
+
+    private boolean isOnInventoryPage() {
+        try {
+            return new WebDriverWait(driver, Duration.ofSeconds(5))
+                    .until(ExpectedConditions.urlContains("inventory.html"));
+        } catch (TimeoutException e) {
+            return false;
+        }
     }
 
     /** Used by the failure listener to capture screenshots and page source. */
