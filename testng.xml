@@ -13,6 +13,7 @@
             <class name="com.autosphere.tests.CheckOutTest"/>
             <class name="com.autosphere.api.ProductsApiTest"/>
             <class name="com.autosphere.api.LoginApiTest"/>
+            <class name="com.autosphere.api.AccountApiTest"/>
         </classes>
     </test>
 </suite>
