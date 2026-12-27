@@ -19,6 +19,15 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - `Makefile` with common commands, `.env.example`, ADRs under `docs/adr/`,
   `SECURITY.md`, `CONTRIBUTING.md`, MR/issue templates, MIT license.
 - GitHub Actions CI workflow (build, headless tests, report artifacts).
+- API automation with REST Assured 7.0.1 against automationexercise.com:
+  catalogue endpoints (products, brands, search), `verifyLogin` happy and
+  negative paths, and the account lifecycle (create, read back, duplicate
+  rejection, delete) via a `UserRequest` POJO and a reusable
+  `RequestSpecification`.
+- Hybrid API+UI test: a user created through the API logs in through the
+  browser UI (`AutomationExerciseLoginPage`); the account is deleted after
+  the test. See ADR-0005.
+- Standalone `testng-api.xml` suite for API-only runs without a browser.
 
 ### Fixed
 - Tests that could never fail now assert real outcomes: valid login lands on
@@ -48,3 +57,6 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   the suite runs; the smoke test asserts the login page is actually shown.
 - Selenium WebDriver bumped 4.43.0 -> 4.55.0 to match current Chrome
   DevTools implementations (removes CDP version warnings).
+- The main `testng.xml` suite now also runs the API and hybrid classes, so
+  a single `mvn verify` (locally and in CI) covers UI, API and hybrid
+  layers.

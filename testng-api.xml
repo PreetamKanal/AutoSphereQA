@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<!-- Standalone API-only suite (no browser needed). The same classes also
+     run inside the main testng.xml suite under mvn verify; this file is
+     for fast API-only passes from an IDE. HybridLoginTest is excluded on
+     purpose - it drives a real browser through the UI. -->
+<suite name="AutoSphere API Suite">
+    <tests>
+        <test name="API Tests">
+            <classes>
+                <class name="com.autosphere.api.ProductsApiTest"/>
+                <class name="com.autosphere.api.LoginApiTest"/>
+                <class name="com.autosphere.api.AccountApiTest"/>
+            </classes>
+        </test>
+    </tests>
+</suite>
