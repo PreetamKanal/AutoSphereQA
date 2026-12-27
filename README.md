@@ -103,6 +103,19 @@ deliberately not unit-mocked, which would only test the mocks.
 On any test failure the `TestListener` saves a screenshot and the full page
 source to `target/screenshots/`, published as CI artifacts.
 
+### API and hybrid tests
+
+Alongside the SauceDemo UI suite, REST Assured tests cover the
+[automationexercise.com](https://automationexercise.com) API (chosen
+because it offers a UI and an API on the same application — see
+ADR-0005). They share one `RequestSpecification`, model the create-account
+payload as a `UserRequest` POJO, use a unique email per run and delete
+their accounts afterwards. The hybrid test creates a user through the API
+and logs in with the same credentials through the browser UI.
+
+Run everything with `mvn verify`, or run `testng-api.xml` from your IDE
+for an API-only pass (no browser needed).
+
 ## Project structure
 
 ```

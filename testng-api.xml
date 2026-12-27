@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<!-- Live API + hybrid suite. Deliberately NOT part of the PR-required CI
+     suite (testng.xml): automationexercise.com answers HTTP 403 to
+     datacenter IPs (observed on GitHub-hosted runners), so these tests
+     run in the scheduled/manual "API Live Tests" workflow via the
+     Maven api-live profile, or from an IDE against this file. -->
+<suite name="AutoSphere Live API Suite">
+    <tests>
+        <test name="Live API Tests">
+            <classes>
+                <class name="com.autosphere.api.ProductsApiTest"/>
+                <class name="com.autosphere.api.LoginApiTest"/>
+                <class name="com.autosphere.api.AccountApiTest"/>
+                <class name="com.autosphere.tests.HybridLoginTest"/>
+            </classes>
+        </test>
+    </tests>
+</suite>

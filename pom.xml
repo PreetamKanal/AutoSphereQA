@@ -36,6 +36,29 @@
       <version>6.3.4</version>
     </dependency>
 
+    <!-- API automation. v7 uses the JDK HTTP client. Since 7.0.0 the
+         path engines are separate dependencies (not bundled transitively):
+         json-path-gpath for JSON content types and xml-path-gpath because
+         automationexercise answers API calls with an HTML content type,
+         which REST Assured routes to the HTML/XML path engine. -->
+    <dependency>
+      <groupId>io.rest-assured</groupId>
+      <artifactId>rest-assured</artifactId>
+      <version>7.0.1</version>
+    </dependency>
+    <dependency>
+      <groupId>io.rest-assured</groupId>
+      <artifactId>json-path-gpath</artifactId>
+      <version>7.0.1</version>
+      <scope>test</scope>
+    </dependency>
+    <dependency>
+      <groupId>io.rest-assured</groupId>
+      <artifactId>xml-path-gpath</artifactId>
+      <version>7.0.1</version>
+      <scope>test</scope>
+    </dependency>
+
     <dependency>
       <groupId>org.slf4j</groupId>
       <artifactId>slf4j-api</artifactId>
@@ -162,4 +185,36 @@
       </plugin>
     </plugins>
   </build>
+
+  <profiles>
+    <!-- Live API + hybrid suite against automationexercise.com. Excluded
+         from the default (PR-required) build because the demo API returns
+         HTTP 403 to datacenter IPs; run explicitly with -Papi-live or from
+         the scheduled/manual "API Live Tests" GitHub workflow. -->
+    <profile>
+      <id>api-live</id>
+      <build>
+        <plugins>
+          <plugin>
+            <groupId>org.apache.maven.plugins</groupId>
+            <artifactId>maven-surefire-plugin</artifactId>
+            <executions>
+              <execution>
+                <id>api-live-tests</id>
+                <phase>test</phase>
+                <goals>
+                  <goal>test</goal>
+                </goals>
+                <configuration>
+                  <suiteXmlFiles>
+                    <suiteXmlFile>testng-api.xml</suiteXmlFile>
+                  </suiteXmlFiles>
+                </configuration>
+              </execution>
+            </executions>
+          </plugin>
+        </plugins>
+      </build>
+    </profile>
+  </profiles>
 </project>

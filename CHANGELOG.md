@@ -19,8 +19,34 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - `Makefile` with common commands, `.env.example`, ADRs under `docs/adr/`,
   `SECURITY.md`, `CONTRIBUTING.md`, MR/issue templates, MIT license.
 - GitHub Actions CI workflow (build, headless tests, report artifacts).
+- API automation with REST Assured 7.0.1 against automationexercise.com:
+  catalogue endpoints (products, brands, search), `verifyLogin` happy and
+  negative paths, and the account lifecycle (create, read back, duplicate
+  rejection, delete) via a `UserRequest` POJO and a reusable
+  `RequestSpecification`.
+- Hybrid API+UI test: a user created through the API logs in through the
+  browser UI (`AutomationExerciseLoginPage`); the account is deleted after
+  the test. See ADR-0005.
+- Standalone `testng-api.xml` suite for API-only runs without a browser.
 
 ### Fixed
+- REST Assured 7 path-engine modules added (`json-path-gpath` and
+  `xml-path-gpath`, test scope): v7 no longer bundles them, and the demo
+  API answers with an HTML content type, so body assertions need both.
+- automationexercise create-account returns HTTP 200 with
+  `response_code` 201 in the body (not HTTP 201); account-creation
+  assertions now check both.
+- Create-account payload now sends the required `mobile_number`
+  parameter (without it the API rejects the account with
+  `response_code` 400), and API assertions follow the demo API envelope
+  throughout: HTTP 200 plus the body's `response_code`.
+- Envelope field corrected to `responseCode` (camelCase): the API returns
+  `{"responseCode": 201, ...}` — assertions in the API and hybrid tests
+  now read the field the API actually sends.
+- Live API and hybrid tests quarantined from PR-required CI into the
+  scheduled/manual "API Live Tests" workflow (`testng-api.xml` +
+  `api-live` Maven profile): the demo API answers HTTP 403 to datacenter
+  IPs, so gating PRs on it would be permanently red. Assertions unchanged.
 - Tests that could never fail now assert real outcomes: valid login lands on
   the inventory page, cart contents are read from the cart page, checkout
   ends on the order-confirmation page with the correct header.
@@ -48,3 +74,6 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   the suite runs; the smoke test asserts the login page is actually shown.
 - Selenium WebDriver bumped 4.43.0 -> 4.55.0 to match current Chrome
   DevTools implementations (removes CDP version warnings).
+- The main `testng.xml` suite now also runs the API and hybrid classes, so
+  a single `mvn verify` (locally and in CI) covers UI, API and hybrid
+  layers.
