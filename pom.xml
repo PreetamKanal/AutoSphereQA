@@ -36,6 +36,16 @@
       <version>6.3.4</version>
     </dependency>
 
+    <!-- API automation. v7 uses the JDK HTTP client and ships the GPath
+         json-path engine transitively (rest-assured depends on
+         json-path-gpath + jackson-databind), so this single dependency
+         is enough for body(...) assertions. -->
+    <dependency>
+      <groupId>io.rest-assured</groupId>
+      <artifactId>rest-assured</artifactId>
+      <version>7.0.1</version>
+    </dependency>
+
     <dependency>
       <groupId>org.slf4j</groupId>
       <artifactId>slf4j-api</artifactId>
