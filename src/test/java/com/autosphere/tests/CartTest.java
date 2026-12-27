@@ -24,4 +24,25 @@ public class CartTest extends BaseTest {
 		Assert.assertEquals(cartpage.getCartItemName(), "Sauce Labs Backpack");
 	}
 
+	@Test
+	public void removeItemEmptiesCart() {
+		CartPage cartpage = new CartPage(driver);
+		cartpage.clickCartIcon();
+		cartpage.clickRemoveButton();
+
+		Assert.assertTrue(cartpage.isCartEmpty(),
+				"Cart should be empty after removing the only item");
+	}
+
+	@Test
+	public void continueShoppingReturnsToInventory() {
+		CartPage cartpage = new CartPage(driver);
+		cartpage.clickCartIcon();
+		cartpage.clickContinueShopping();
+
+		Assert.assertTrue(driver.getCurrentUrl().contains("inventory.html"),
+				"Continue shopping should return to the products page, but was: "
+						+ driver.getCurrentUrl());
+	}
+
 }

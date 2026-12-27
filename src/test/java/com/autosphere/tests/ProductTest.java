@@ -25,4 +25,24 @@ public class ProductTest extends BaseTest {
 				"Backpack price on the products page");
 	}
 
+	@Test
+	public void sortByPriceLowToHighShowsCheapestFirst() {
+		ProductPage productpage = new ProductPage(driver);
+		productpage.selectSortByPriceLowToHigh();
+
+		Assert.assertEquals(productpage.getFirstItemPrice(), "$7.99",
+				"Cheapest item (Sauce Labs Onesie) should be first after price sorting");
+	}
+
+	@Test
+	public void clickingBackpackOpensDetailPage() {
+		ProductPage productpage = new ProductPage(driver);
+		productpage.clickbackPack();
+
+		Assert.assertTrue(driver.getCurrentUrl().contains("inventory-item.html"),
+				"Expected the product detail page, but was: " + driver.getCurrentUrl());
+		Assert.assertEquals(productpage.getProductDetailName(), "Sauce Labs Backpack",
+				"Detail page should show the backpack name");
+	}
+
 }

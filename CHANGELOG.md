@@ -28,6 +28,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   browser UI (`AutomationExerciseLoginPage`); the account is deleted after
   the test. See ADR-0005.
 - Standalone `testng-api.xml` suite for API-only runs without a browser.
+- Six additional UI tests (12 total): `problem_user` login, price sorting,
+  product detail page, cart item removal, continue-shopping, and checkout
+  cancel.
 
 ### Fixed
 - REST Assured 7 path-engine modules added (`json-path-gpath` and

@@ -11,6 +11,8 @@ public class CartPage {
 	By removeItem = By.id("remove-sauce-labs-backpack");
 	By checkoutButton = By.id("checkout");
 	By cartIcon = By.cssSelector("[data-test='shopping-cart-link']");
+	By continueShoppingButton = By.id("continue-shopping");
+	By cartItems = By.cssSelector("[data-test='inventory-item-name']");
 
 	// constructor
 	public CartPage(WebDriver driver) {
@@ -31,6 +33,14 @@ public class CartPage {
 
 	public void clickCheckout() {
 		driver.findElement(checkoutButton).click();
+	}
+
+	public void clickContinueShopping() {
+		driver.findElement(continueShoppingButton).click();
+	}
+
+	public boolean isCartEmpty() {
+		return driver.findElements(cartItems).isEmpty();
 	}
 
 }

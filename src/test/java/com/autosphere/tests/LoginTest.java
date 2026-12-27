@@ -22,6 +22,18 @@ public class LoginTest extends BaseTest {
 				"Expected the inventory page after a valid login, but was: " + driver.getCurrentUrl());
 	}
 
+	@Test
+	public void problemUserCanLogin() {
+		LoginPage loginpage = new LoginPage(driver);
+
+		loginpage.enterUserName("problem_user");
+		loginpage.enterPassword(ConfigReader.getPassword());
+		loginpage.clickLoginButton();
+
+		Assert.assertTrue(driver.getCurrentUrl().contains("inventory.html"),
+				"problem_user should still reach the inventory page, but was: " + driver.getCurrentUrl());
+	}
+
 	/**
 	 * Negative-login cases: wrong credentials, locked account, and empty
 	 * fields. Each row becomes its own test invocation (the @BeforeMethod

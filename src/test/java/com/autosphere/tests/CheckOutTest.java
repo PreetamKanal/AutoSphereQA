@@ -36,4 +36,14 @@ public class CheckOutTest extends BaseTest {
 				"Expected the checkout-complete page, but was: " + driver.getCurrentUrl());
 	}
 
+	@Test
+	public void cancelCheckoutReturnsToInventory() {
+		CheckOutPage checkoutpage = new CheckOutPage(driver);
+		checkoutpage.clickCancel();
+
+		Assert.assertTrue(driver.getCurrentUrl().contains("inventory.html"),
+				"Cancelling checkout should return to the products page, but was: "
+						+ driver.getCurrentUrl());
+	}
+
 }
