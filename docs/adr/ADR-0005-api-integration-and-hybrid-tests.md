@@ -14,9 +14,13 @@ matching web UI with stable `data-qa` hooks.
 ## Decision
 
 - REST Assured **7.0.1** (`io.rest-assured:rest-assured`). v7 uses the JDK
-  HTTP client by default and ships the GPath JSON-path engine
-  (`json-path-gpath`) plus Jackson transitively, so one dependency covers
-  body assertions and POJO handling.
+  HTTP client by default. Since 7.0.0 the path engines are separate
+  test-scope modules, not bundled transitively: `json-path-gpath` for JSON
+  content types and `xml-path-gpath` because automationexercise answers
+  API calls with an HTML content type, which REST Assured routes to the
+  HTML/XML path engine. (First CI run proved this: without the modules,
+  every `body(...)` assertion threw `IllegalStateException: no HTML path
+  engine on the classpath`.)
 - API tests under `src/test/java/com/autosphere/api/`, sharing one
   `RequestSpecification` from `BaseApiTest`. Account payloads are modelled
   as the `UserRequest` POJO, converted explicitly to form parameters.
