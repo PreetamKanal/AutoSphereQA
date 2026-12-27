@@ -43,6 +43,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - Envelope field corrected to `responseCode` (camelCase): the API returns
   `{"responseCode": 201, ...}` — assertions in the API and hybrid tests
   now read the field the API actually sends.
+- Live API and hybrid tests quarantined from PR-required CI into the
+  scheduled/manual "API Live Tests" workflow (`testng-api.xml` +
+  `api-live` Maven profile): the demo API answers HTTP 403 to datacenter
+  IPs, so gating PRs on it would be permanently red. Assertions unchanged.
 - Tests that could never fail now assert real outcomes: valid login lands on
   the inventory page, cart contents are read from the cart page, checkout
   ends on the order-confirmation page with the correct header.

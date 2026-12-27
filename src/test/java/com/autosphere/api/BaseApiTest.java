@@ -29,6 +29,7 @@ public class BaseApiTest {
     protected static final RequestSpecification SPEC = new RequestSpecBuilder()
             .setBaseUri(BASE_URI)
             .setContentType(ContentType.URLENC)
+            .addHeader("User-Agent", "AutoSphereQA-API-Tests/1.0 (REST Assured)")
             .build();
 
     /** Unique email per run so parallel/repeated runs never collide. */

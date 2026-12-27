@@ -11,10 +11,6 @@
             <class name="com.autosphere.tests.ProductTest"/>
             <class name="com.autosphere.tests.CartTest"/>
             <class name="com.autosphere.tests.CheckOutTest"/>
-            <class name="com.autosphere.api.ProductsApiTest"/>
-            <class name="com.autosphere.api.LoginApiTest"/>
-            <class name="com.autosphere.api.AccountApiTest"/>
-            <class name="com.autosphere.tests.HybridLoginTest"/>
         </classes>
     </test>
 </suite>
