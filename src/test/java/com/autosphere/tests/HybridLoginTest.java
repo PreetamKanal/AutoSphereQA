@@ -1,5 +1,7 @@
 package com.autosphere.tests;
 
+import static org.hamcrest.Matchers.equalTo;
+
 import org.testng.Assert;
 import org.testng.annotations.AfterMethod;
 import org.testng.annotations.BeforeMethod;
@@ -31,11 +33,14 @@ public class HybridLoginTest extends BaseTest {
 		int status = BaseApiTest.createAccount(apiUser).statusCode();
 		Assert.assertEquals(status, 200,
 				"Setup failed: API did not create the hybrid test user (HTTP " + status + ")");
-		// The demo API answers HTTP 200 with response_code 201 in the body;
-		// prove creation behaviourally: the new credentials must verify.
+		// This API answers HTTP 200 for almost everything and carries the
+		// real outcome in the body's response_code (201 = created). Prove
+		// creation behaviourally: the new credentials must verify with
+		// response_code 200.
 		BaseApiTest.verifyLogin(apiUser.getEmail(), apiUser.getPassword())
 				.then()
-				.statusCode(200);
+				.statusCode(200)
+				.body("response_code", equalTo(200));
 	}
 
 	@Test

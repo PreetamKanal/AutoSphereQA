@@ -13,6 +13,10 @@ import org.testng.annotations.Test;
  * The test user is created through the API itself in setup and deleted in
  * teardown, so the class is independent of execution order and leaves no
  * residue on the shared demo API.
+ *
+ * <p>This API answers HTTP 200 for almost everything and carries the real
+ * outcome in the body's {@code response_code} field (observed in CI), so
+ * assertions check HTTP 200 plus {@code response_code}.</p>
  */
 public class LoginApiTest extends BaseApiTest {
 
@@ -41,6 +45,7 @@ public class LoginApiTest extends BaseApiTest {
         verifyLogin(email, DEFAULT_PASSWORD)
                 .then()
                 .statusCode(200)
+                .body("response_code", equalTo(200))
                 .body("message", containsString("User exists!"));
     }
 
@@ -48,7 +53,8 @@ public class LoginApiTest extends BaseApiTest {
     public void verifyLoginWithWrongPasswordReturns404() {
         verifyLogin(email, "wrong-password")
                 .then()
-                .statusCode(404)
+                .statusCode(200)
+                .body("response_code", equalTo(404))
                 .body("message", containsString("User not found!"));
     }
 
@@ -58,7 +64,8 @@ public class LoginApiTest extends BaseApiTest {
                 .formParam("email", email)
                 .when().post("/verifyLogin")
                 .then()
-                .statusCode(400)
+                .statusCode(200)
+                .body("response_code", equalTo(400))
                 .body("message", containsString("Bad request"));
     }
 }

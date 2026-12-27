@@ -14,6 +14,10 @@ import com.autosphere.api.pojo.UserRequest;
  * Account lifecycle over the API: create, read back, duplicate rejection
  * and delete. The lifecycle test is self-contained (creates and deletes
  * its own second user) so no test depends on another test having run.
+ *
+ * <p>This API answers HTTP 200 for almost everything and carries the real
+ * outcome in the body's {@code response_code} field (observed in CI), so
+ * assertions check HTTP 200 plus {@code response_code}.</p>
  */
 public class AccountApiTest extends BaseApiTest {
 
@@ -51,7 +55,8 @@ public class AccountApiTest extends BaseApiTest {
     public void createAccountWithDuplicateEmailIsRejected() {
         createAccount(sampleUser(email))
                 .then()
-                .statusCode(400)
+                .statusCode(200)
+                .body("response_code", equalTo(400))
                 .body("message", containsString("already exists"));
     }
 
@@ -67,15 +72,18 @@ public class AccountApiTest extends BaseApiTest {
 
         verifyLogin(lifecycleUser.getEmail(), lifecycleUser.getPassword())
                 .then()
-                .statusCode(200);
+                .statusCode(200)
+                .body("response_code", equalTo(200));
 
         deleteAccount(lifecycleUser.getEmail(), lifecycleUser.getPassword())
                 .then()
                 .statusCode(200)
+                .body("response_code", equalTo(200))
                 .body("message", containsString("Account deleted!"));
 
         verifyLogin(lifecycleUser.getEmail(), lifecycleUser.getPassword())
                 .then()
-                .statusCode(404);
+                .statusCode(200)
+                .body("response_code", equalTo(404));
     }
 }

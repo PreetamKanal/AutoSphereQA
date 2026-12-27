@@ -55,6 +55,7 @@ public class BaseApiTest {
         user.setZipcode("12345");
         user.setState("TestState");
         user.setCity("TestCity");
+        user.setMobileNumber("9876543210");
         return user;
     }
 

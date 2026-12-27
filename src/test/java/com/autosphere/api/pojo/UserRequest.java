@@ -9,7 +9,9 @@ import java.util.Map;
  * <p>The API is form-encoded, so instead of serialising this object to JSON
  * we convert it explicitly with {@link #toFormParams()} — every field name
  * here maps 1:1 to a documented API parameter, which keeps the contract
- * visible in code instead of hidden inside annotations.</p>
+ * visible in code instead of hidden inside annotations. Note:
+ * {@code mobile_number} is required by the API — omitting it is rejected
+ * with response_code 400 ("mobile_number parameter is missing").</p>
  */
 public class UserRequest {
 
@@ -29,6 +31,7 @@ public class UserRequest {
     private String zipcode;
     private String state;
     private String city;
+    private String mobileNumber;
 
     /** Converts this POJO to the form parameters the API expects. */
     public Map<String, String> toFormParams() {
@@ -49,6 +52,7 @@ public class UserRequest {
         params.put("zipcode", zipcode);
         params.put("state", state);
         params.put("city", city);
+        params.put("mobile_number", mobileNumber);
         return params;
     }
 
@@ -84,4 +88,6 @@ public class UserRequest {
     public void setState(String state) { this.state = state; }
     public String getCity() { return city; }
     public void setCity(String city) { this.city = city; }
+    public String getMobileNumber() { return mobileNumber; }
+    public void setMobileNumber(String mobileNumber) { this.mobileNumber = mobileNumber; }
 }

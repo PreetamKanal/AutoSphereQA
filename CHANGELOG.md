@@ -36,6 +36,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - automationexercise create-account returns HTTP 200 with
   `response_code` 201 in the body (not HTTP 201); account-creation
   assertions now check both.
+- Create-account payload now sends the required `mobile_number`
+  parameter (without it the API rejects the account with
+  `response_code` 400), and API assertions follow the demo API envelope
+  throughout: HTTP 200 plus the body's `response_code`.
 - Tests that could never fail now assert real outcomes: valid login lands on
   the inventory page, cart contents are read from the cart page, checkout
   ends on the order-confirmation page with the correct header.
