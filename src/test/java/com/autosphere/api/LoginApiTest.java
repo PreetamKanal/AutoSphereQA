@@ -21,9 +21,11 @@ public class LoginApiTest extends BaseApiTest {
     @BeforeClass
     public void createTestUser() {
         email = uniqueEmail("apilogin");
+        // The demo API answers HTTP 200 with response_code 201 in the body.
         createAccount(sampleUser(email))
                 .then()
-                .statusCode(201)
+                .statusCode(200)
+                .body("response_code", equalTo(201))
                 .body("message", containsString("User created!"));
     }
 

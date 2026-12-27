@@ -22,9 +22,11 @@ public class AccountApiTest extends BaseApiTest {
     @BeforeClass
     public void createTestUser() {
         email = uniqueEmail("apiaccount");
+        // The demo API answers HTTP 200 with response_code 201 in the body.
         createAccount(sampleUser(email))
                 .then()
-                .statusCode(201);
+                .statusCode(200)
+                .body("response_code", equalTo(201));
     }
 
     @AfterClass(alwaysRun = true)

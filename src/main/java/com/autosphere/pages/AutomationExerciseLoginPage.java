@@ -24,7 +24,7 @@ public class AutomationExerciseLoginPage {
 	By email = By.cssSelector("[data-qa='login-email']");
 	By password = By.cssSelector("[data-qa='login-password']");
 	By loginButton = By.cssSelector("[data-qa='login-button']");
-	By loggedInLabel = By.xpath("//a[contains(normalize-space(.), 'Logged in as')]");
+	By loggedInLabel = By.xpath("//a[contains(., 'Logged in as')] | //li[contains(., 'Logged in as')]");
 
 	private WebDriverWait wait;
 
@@ -53,6 +53,9 @@ public class AutomationExerciseLoginPage {
 
 	/** Returns the header text shown after login, e.g. "Logged in as Api User". */
 	public String loggedInAsText() {
-		return wait.until(ExpectedConditions.visibilityOfElementLocated(loggedInLabel)).getText().trim();
+		// Post-login redirect on this ad-heavy demo app can be slow; typing
+		// keeps the 5s budget, this read gets a longer one.
+		return new WebDriverWait(driver, Duration.ofSeconds(15))
+				.until(ExpectedConditions.visibilityOfElementLocated(loggedInLabel)).getText().trim();
 	}
 }
