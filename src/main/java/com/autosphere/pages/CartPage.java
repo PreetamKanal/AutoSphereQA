@@ -33,4 +33,12 @@ public class CartPage {
 		driver.findElement(checkoutButton).click();
 	}
 
+	public void clickContinueShopping() {
+		driver.findElement(continueShoppingButton).click();
+	}
+
+	public boolean isCartEmpty() {
+		return driver.findElements(cartItems).isEmpty();
+	}
+
 }

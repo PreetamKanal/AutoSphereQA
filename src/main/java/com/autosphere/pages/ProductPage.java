@@ -13,6 +13,9 @@ public class ProductPage {
 	By backPackDescription = By.cssSelector("[data-test='inventory-item-desc']");
 
 	By cartCount = By.cssSelector("[data-test='shopping-cart-badge']");
+	By sortDropdown = By.cssSelector("[data-test='product-sort-container']");
+	By firstItemPrice = By.xpath("(//*[@data-test='inventory-item-price'])[1]");
+	By productDetailName = By.cssSelector("[data-test='inventory-item-name']");
 
 	By bikeLight = By.xpath("//*[@id=\"item_0_title_link\"]/div");
 	By bikelightAddCart = By.id("add-to-cart-sauce-labs-bike-light");
