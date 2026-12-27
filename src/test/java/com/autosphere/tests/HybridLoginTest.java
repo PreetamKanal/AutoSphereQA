@@ -29,8 +29,13 @@ public class HybridLoginTest extends BaseTest {
 	public void createUserViaApi() {
 		apiUser = BaseApiTest.sampleUser(BaseApiTest.uniqueEmail("hybrid"));
 		int status = BaseApiTest.createAccount(apiUser).statusCode();
-		Assert.assertEquals(status, 201,
+		Assert.assertEquals(status, 200,
 				"Setup failed: API did not create the hybrid test user (HTTP " + status + ")");
+		// The demo API answers HTTP 200 with response_code 201 in the body;
+		// prove creation behaviourally: the new credentials must verify.
+		BaseApiTest.verifyLogin(apiUser.getEmail(), apiUser.getPassword())
+				.then()
+				.statusCode(200);
 	}
 
 	@Test

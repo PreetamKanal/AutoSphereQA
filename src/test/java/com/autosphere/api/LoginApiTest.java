@@ -2,6 +2,7 @@ package com.autosphere.api;
 
 import static io.restassured.RestAssured.given;
 import static org.hamcrest.Matchers.containsString;
+import static org.hamcrest.Matchers.equalTo;
 
 import org.testng.annotations.AfterClass;
 import org.testng.annotations.BeforeClass;

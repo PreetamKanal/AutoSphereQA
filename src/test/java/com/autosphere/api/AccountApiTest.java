@@ -59,7 +59,8 @@ public class AccountApiTest extends BaseApiTest {
 
         createAccount(lifecycleUser)
                 .then()
-                .statusCode(201)
+                .statusCode(200)
+                .body("response_code", equalTo(201))
                 .body("message", containsString("User created!"));
 
         verifyLogin(lifecycleUser.getEmail(), lifecycleUser.getPassword())
