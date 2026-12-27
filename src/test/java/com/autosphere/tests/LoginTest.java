@@ -1,6 +1,7 @@
 package com.autosphere.tests;
 
 import org.testng.Assert;
+import org.testng.annotations.DataProvider;
 import org.testng.annotations.Test;
 
 import com.autosphere.base.BaseTest;
@@ -21,17 +22,34 @@ public class LoginTest extends BaseTest {
 				"Expected the inventory page after a valid login, but was: " + driver.getCurrentUrl());
 	}
 
-	@Test
-	public void invalidLogin() {
+	/**
+	 * Negative-login cases: wrong credentials, locked account, and empty
+	 * fields. Each row becomes its own test invocation (the @BeforeMethod
+	 * reset in BaseTest runs before every row, so rows stay independent).
+	 */
+	@DataProvider(name = "invalidLogins")
+	public Object[][] invalidLogins() {
+		return new Object[][] {
+			{ "Abdc", "dfghj", "Username and password do not match any user" },
+			{ "standard_user", "wrong_password", "Username and password do not match any user" },
+			{ "locked_out_user", "secret_sauce", "Sorry, this user has been locked out." },
+			{ "", "secret_sauce", "Username is required" },
+			{ "standard_user", "", "Password is required" },
+		};
+	}
+
+	@Test(dataProvider = "invalidLogins")
+	public void invalidLoginDataDriven(String username, String password, String expectedError) {
 		LoginPage loginpage = new LoginPage(driver);
 
-		loginpage.enterUserName("Abdc");
-		loginpage.enterPassword("dfghj");
+		loginpage.enterUserName(username);
+		loginpage.enterPassword(password);
 		loginpage.clickLoginButton();
 
 		String actualError = loginpage.errorMsg();
-		Assert.assertEquals(actualError,
-				"Epic sadface: Username and password do not match any user in this service");
+		Assert.assertTrue(actualError.contains(expectedError),
+				"Expected an error containing '" + expectedError + "' for user '" + username
+						+ "', but was: " + actualError);
 		Assert.assertFalse(driver.getCurrentUrl().contains("inventory.html"),
 				"User must stay on the login page after a failed login");
 	}
