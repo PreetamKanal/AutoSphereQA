@@ -40,7 +40,7 @@ public class HybridLoginTest extends BaseTest {
 		BaseApiTest.verifyLogin(apiUser.getEmail(), apiUser.getPassword())
 				.then()
 				.statusCode(200)
-				.body("response_code", equalTo(200));
+				.body("responseCode", equalTo(200));
 	}
 
 	@Test

@@ -29,7 +29,7 @@ public class LoginApiTest extends BaseApiTest {
         createAccount(sampleUser(email))
                 .then()
                 .statusCode(200)
-                .body("response_code", equalTo(201))
+                .body("responseCode", equalTo(201))
                 .body("message", containsString("User created!"));
     }
 
@@ -45,7 +45,7 @@ public class LoginApiTest extends BaseApiTest {
         verifyLogin(email, DEFAULT_PASSWORD)
                 .then()
                 .statusCode(200)
-                .body("response_code", equalTo(200))
+                .body("responseCode", equalTo(200))
                 .body("message", containsString("User exists!"));
     }
 
@@ -54,7 +54,7 @@ public class LoginApiTest extends BaseApiTest {
         verifyLogin(email, "wrong-password")
                 .then()
                 .statusCode(200)
-                .body("response_code", equalTo(404))
+                .body("responseCode", equalTo(404))
                 .body("message", containsString("User not found!"));
     }
 
@@ -65,7 +65,7 @@ public class LoginApiTest extends BaseApiTest {
                 .when().post("/verifyLogin")
                 .then()
                 .statusCode(200)
-                .body("response_code", equalTo(400))
+                .body("responseCode", equalTo(400))
                 .body("message", containsString("Bad request"));
     }
 }

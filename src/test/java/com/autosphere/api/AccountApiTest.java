@@ -30,7 +30,7 @@ public class AccountApiTest extends BaseApiTest {
         createAccount(sampleUser(email))
                 .then()
                 .statusCode(200)
-                .body("response_code", equalTo(201));
+                .body("responseCode", equalTo(201));
     }
 
     @AfterClass(alwaysRun = true)
@@ -56,7 +56,7 @@ public class AccountApiTest extends BaseApiTest {
         createAccount(sampleUser(email))
                 .then()
                 .statusCode(200)
-                .body("response_code", equalTo(400))
+                .body("responseCode", equalTo(400))
                 .body("message", containsString("already exists"));
     }
 
@@ -67,23 +67,23 @@ public class AccountApiTest extends BaseApiTest {
         createAccount(lifecycleUser)
                 .then()
                 .statusCode(200)
-                .body("response_code", equalTo(201))
+                .body("responseCode", equalTo(201))
                 .body("message", containsString("User created!"));
 
         verifyLogin(lifecycleUser.getEmail(), lifecycleUser.getPassword())
                 .then()
                 .statusCode(200)
-                .body("response_code", equalTo(200));
+                .body("responseCode", equalTo(200));
 
         deleteAccount(lifecycleUser.getEmail(), lifecycleUser.getPassword())
                 .then()
                 .statusCode(200)
-                .body("response_code", equalTo(200))
+                .body("responseCode", equalTo(200))
                 .body("message", containsString("Account deleted!"));
 
         verifyLogin(lifecycleUser.getEmail(), lifecycleUser.getPassword())
                 .then()
                 .statusCode(200)
-                .body("response_code", equalTo(404));
+                .body("responseCode", equalTo(404));
     }
 }
